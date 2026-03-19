@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Queen 👑</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+}
+
+.section {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.active {
+  display: flex;
+}
+
+#home {
+  background: linear-gradient(135deg, #ff9a9e, #fecfef);
+}
+.question {
+  background: black;
+}
+
+button {
+  margin: 10px;
+  padding: 12px 25px;
+  border-radius: 25px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+}
+
+input {
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+  text-align: center;
+}
+
+.signature {
+  position: fixed;
+  bottom: 15px;
+  width: 100%;
+  text-align: center;
+}
+.blue-heart {
+  color: #bdefff;
+  text-shadow: 0 0 10px #87cefa;
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  from {transform: translateY(100vh);}
+  to {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="home" class="section active">
+  <h1>👑 Welcome My Queen 👑</h1>
+  <button onclick="show('q1')">Start</button>
+</div>
+
+<div id="q1" class="section question">
+  <h2>When did we first meet? 🥺</h2>
+  <input id="ans1">
+  <button onclick="checkQ1()">Submit</button>
+</div>
+
+<div id="q2" class="section question">
+  <h2>Who fell first? 💖</h2>
+  <button onclick="nextQ2()">Continue</button>
+</div>
+
+<div id="q3" class="section question">
+  <h2>Proposal Date 💍</h2>
+  <input id="ans3">
+  <button onclick="checkQ3()">Submit</button>
+</div>
+
+<div id="q4" class="section question">
+  <h2>Final Question 👑</h2>
+  <button onclick="showFinal()">Continue</button>
+</div>
+
+<div id="final" class="section question">
+  <h2>💌 Letter For You</h2>
+  <div onclick="openLetter()" style="font-size:60px;">💌</div>
+
+  <div id="letter"></div>
+</div>
+
+<div class="signature">
+  BAVANA <span class="blue-heart">💙</span> HARI
+</div>
+
+<script>
+
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  setTimeout(()=>document.getElementById(id).classList.add('active'),300);
+}
+
+function checkQ1(){
+  setTimeout(()=>show('q2'),1500); // pause
+}
+
+function nextQ2(){
+  setTimeout(()=>show('q3'),1500); // pause
+}
+
+function checkQ3(){
+  setTimeout(()=>show('q4'),1500); // pause
+}
+
+function showFinal(){
+  setTimeout(()=>show('final'),1500); // pause
+}
+
+/* Typing */
+function typeText(el,text,speed,delay){
+  setTimeout(()=>{
+    let i=0;
+    function t(){
+      if(i<text.length){
+        el.innerHTML += text[i++];
+        setTimeout(t,speed);
+      }
+    }
+    t();
+  },delay);
+}
+
+/* FULL LETTER */
+function openLetter(){
+  let l=document.getElementById("letter");
+
+  typeText(l,
+  "You are not just important to me… you are my whole world 👑❤️🌍.<br><br>",30,0);
+
+  typeText(l,
+  "In a life full of people, it’s you who makes everything feel complete 💖✨🥺.<br>",30,3000);
+
+  typeText(l,
+  "Before you came into my life, everything felt normal… but after you, everything became meaningful 💫💞.<br><br>",30,6000);
+
+  typeText(l,
+  "Every smile of yours melts my heart 🥹❤️, and every moment becomes a memory I never want to lose 📸💫.<br>",30,9000);
+
+  typeText(l,
+  "Even your smallest happiness matters more to me than anything 🌎💖✨.<br><br>",30,12000);
+
+  typeText(l,
+  "You didn’t just enter my life… you changed it beautifully ❤️‍🔥🌹.<br>",30,15000);
+
+  typeText(l,
+  "You became my peace 🕊️, my light 🌙✨, and my reason to smile 😊💖.<br><br>",30,18000);
+
+  typeText(l,
+  "I promise I will always take care of you 🤝💞, protect you 🛡️❤️, stand by you 🧍‍♂️💖.<br>",30,21000);
+
+  typeText(l,
+  "No matter how hard life gets 🌧️, I will be there holding your hand 🤝💓.<br><br>",30,24000);
+
+  typeText(l,
+  "Through every up and down 🎢, I will be your strength 💪❤️ and your safe place 🏡💞.<br>",30,27000);
+
+  typeText(l,
+  "I want to be the reason behind your happiness every day 😊💖🌸.<br><br>",30,30000);
+
+  typeText(l,
+  "In every lifetime ♾️💫, in every world 🌍✨, I will always choose you 👑💙💖.<br><br>",30,33000);
+
+  typeText(l,
+  "Because loving you is the most beautiful thing ❤️‍🔥🥺💞.",30,36000);
+}
+
+/* Hearts */
+for(let i=0;i<30;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(3+Math.random()*5)+"s";
+  document.body.appendChild(h);
+}
+
+</script>
+
+</body>
+</html>
